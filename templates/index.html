@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Recommendation System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="hero-panel">
+            <div class="hero-copy">
+                <p class="eyebrow">Movie Intelligence Dashboard</p>
+                <h1>Cluster movies by genre, rating, and popularity, then surface recommendations through a dashboard frontend.</h1>
+                <p class="subcopy">
+                    Built on top of the TMDB metadata archive with genre encoding, rating, popularity, KMeans, hierarchical clustering, PCA, and t-SNE.
+                </p>
+                <form id="recommendation-form" class="search-panel">
+                    <label for="movie-title">Search movie</label>
+                    <div class="search-row">
+                        <input id="movie-title" name="movie-title" list="movie-options" placeholder="Type a movie title" required>
+                        <select id="model-select" name="model">
+                            <option value="kmeans">KMeans</option>
+                            <option value="hierarchical">Hierarchical</option>
+                        </select>
+                        <button type="submit">Analyze Movie</button>
+                    </div>
+                    <datalist id="movie-options"></datalist>
+                </form>
+            </div>
+            <div class="hero-stats" id="hero-stats"></div>
+        </section>
+
+        <section class="dashboard-grid">
+            <article class="dashboard-card spotlight-card">
+                <div class="section-head">
+                    <h2>Selected Movie</h2>
+                    <p id="status-text">Enter a movie title to begin.</p>
+                </div>
+                <div id="selected-movie" class="selected-movie empty-state">No movie selected yet.</div>
+            </article>
+
+            <article class="dashboard-card">
+                <div class="section-head">
+                    <h2>Cluster Breakdown</h2>
+                    <p id="cluster-caption">How KMeans split the catalog.</p>
+                </div>
+                <div id="cluster-chart" class="cluster-chart"></div>
+            </article>
+
+            <article class="dashboard-card wide-card">
+                <div class="section-head">
+                    <h2>Recommendations</h2>
+                    <p>Top movies from the same cluster or nearest genre fallback.</p>
+                </div>
+                <div id="results-grid" class="results-grid"></div>
+            </article>
+
+            <article class="dashboard-card wide-card">
+                <div class="section-head">
+                    <h2>2D Visualization</h2>
+                    <p>Project the feature space with PCA or t-SNE.</p>
+                </div>
+                <div class="viz-toolbar">
+                    <div class="chip-group">
+                        <button class="chip is-active" type="button" data-viz="pca">PCA</button>
+                        <button class="chip" type="button" data-viz="tsne">t-SNE</button>
+                    </div>
+                    <div class="chip-group">
+                        <button class="chip is-active" type="button" data-model="kmeans">KMeans Colors</button>
+                        <button class="chip" type="button" data-model="hierarchical">Hierarchical Colors</button>
+                    </div>
+                </div>
+                <div id="projection-plot" class="projection-plot"></div>
+            </article>
+
+            <article class="dashboard-card">
+                <div class="section-head">
+                    <h2>Model Summary</h2>
+                    <p>Features, models, and visualization methods used.</p>
+                </div>
+                <div id="model-summary" class="metric-list"></div>
+            </article>
+
+            <article class="dashboard-card">
+                <div class="section-head">
+                    <h2>Top Genres</h2>
+                    <p>Most frequent genres across the dataset.</p>
+                </div>
+                <div id="genre-list" class="metric-list"></div>
+            </article>
+
+            <article class="dashboard-card">
+                <div class="section-head">
+                    <h2>Top Rated Movies</h2>
+                    <p>Strong performers by rating and popularity.</p>
+                </div>
+                <div id="top-movies" class="metric-list"></div>
+            </article>
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
